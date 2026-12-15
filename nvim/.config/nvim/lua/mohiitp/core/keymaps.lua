@@ -34,6 +34,7 @@ km("n", "<leader>tf", "<cmd>tabnew %<CR>", { desc = "Open current buffer in new 
 -- BASIC KEYMAPS
 -------------------------------------------------
 km("n", "<leader>w", "<cmd>w<cr>", { desc = "Save" })
+km("n", "<leader>fs", "<cmd>w<cr>", { desc = "Save file" })
 km("n", "<leader>q", "<cmd>q<cr>", { desc = "Quit" })
 
 km("n", "te", "<cmd>tabedit<cr>")

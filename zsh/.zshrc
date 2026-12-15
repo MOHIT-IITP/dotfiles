@@ -87,29 +87,79 @@ tmux-fzf() {
   local dir session
 
   # Pick a directory (customize search roots if you want)
-  dir=$(find ~/ -type d -maxdepth 3 2>/dev/null | fzf) || return
+  dir=$(find ~/ -type d -maxdepth 3 2>/dev/null | fzf) || {
+    [[ -n $WIDGET ]] && zle reset-prompt
+    return
+  }
 
   # Session name = directory name (sanitized)
   session=$(basename "$dir" | tr . _)
 
-  # If tmux not running, start it
-  if ! tmux info &>/dev/null; then
-    tmux new-session -s "$session" -c "$dir"
-    return
+  if [ -z "$TMUX" ]; then
+    # Outside tmux: attach to existing session or create & attach
+    tmux new-session -As "$session" -c "$dir" <"${TTY:-/dev/tty}" >"${TTY:-/dev/tty}" 2>&1
+  else
+    # Inside tmux: create detached if needed, then switch client
+    if ! tmux has-session -t "$session" 2>/dev/null; then
+      tmux new-session -ds "$session" -c "$dir"
+    fi
+    tmux switch-client -t "$session"
   fi
 
-  # Create session if it doesn't exist
-  if ! tmux has-session -t "$session" 2>/dev/null; then
-    tmux new-session -ds "$session" -c "$dir"
-  fi
-
-  # Switch to it
-  tmux switch-client -t "$session"
+  [[ -n $WIDGET ]] && zle reset-prompt
 }
 
+# Fuzzy-find directories (cd) or files (nvim) in the current directory, sorted
+fzf-open-file() {
+  local selection
+  local -a fd_excludes=(
+    --exclude .git
+    --exclude node_modules
+    --exclude dist
+    --exclude build
+    --exclude .next
+    --exclude .nuxt
+    --exclude .turbo
+    --exclude .cache
+    --exclude coverage
+    --exclude __pycache__
+    --exclude .venv
+    --exclude target
+  )
+
+  selection=$(
+    {
+      fd --type d --hidden --follow "${fd_excludes[@]}" | sort
+      fd --type f --hidden --follow "${fd_excludes[@]}" | sort
+    } | fzf --tiebreak=index --preview '
+      if [ -d {} ]; then
+        eza --tree --level=2 --icons --color=always {}
+      else
+        bat --style=numbers --color=always --line-range=:400 {}
+      fi
+    '
+  ) || {
+    [[ -n $WIDGET ]] && zle reset-prompt
+    return
+  }
+
+  if [ -d "$selection" ]; then
+    cd -- "$selection"
+  elif [ -f "$selection" ]; then
+    nvim "$selection" </dev/tty >/dev/tty
+  fi
+
+  [[ -n $WIDGET ]] && zle reset-prompt
+}
+
+zle -N fzf-open-file
 zle -N tmux-fzf
-bindkey '^F' tmux-fzf
 bindkey -v
+[ -f /usr/share/fzf/key-bindings.zsh ] && source /usr/share/fzf/key-bindings.zsh
+bindkey '^F' tmux-fzf
+bindkey -M vicmd '^F' tmux-fzf
+bindkey '^E' fzf-open-file
+bindkey -M vicmd '^E' fzf-open-file
 
 ### ─────────────────────────────────────────────
 ### Aliases
@@ -146,7 +196,7 @@ alias gpl="git pull origin main"
 alias gs="git status"
 
 # Project shortcuts
-alias mg="cd ~/moLib/moGit"
+alias mg="cd /mnt/IronMan/moLib"
 alias mc="cd ~/moLib/moCode"
 
 #npm thingi

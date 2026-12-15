@@ -1,0 +1,8 @@
+ERR 2026-12-08T11:25:09.036 ?.33       vim_mktempdir:3361: tempdir root has invalid permissions (40777): /tmp/nvim.mohiitp
+WRN 2026-12-14T18:26:57.651 ui.34      tui_stop:658: TUI: timed out waiting for DA1 response
+ERR 2026-12-14T18:27:05.841 ?.37       vim_mktempdir:3361: tempdir root has invalid permissions (40777): /tmp/nvim.mohiitp
+WRN 2026-12-14T18:27:08.836 ui.35      tui_stop:658: TUI: timed out waiting for DA1 response
+ERR 2026-12-14T18:28:01.858 ?.32       vim_mktempdir:3361: tempdir root has invalid permissions (40777): /tmp/nvim.mohiitp
+ERR 2026-12-14T18:46:58.149 ?.33       vim_mktempdir:3361: tempdir root has invalid permissions (40777): /tmp/nvim.mohiitp
+ERR 2026-12-14T18:49:18.696 ?.33       vim_mktempdir:3361: tempdir root has invalid permissions (40777): /tmp/nvim.mohiitp
+ERR 2026-12-14T18:50:41.753 ?.33       vim_mktempdir:3361: tempdir root has invalid permissions (40777): /tmp/nvim.mohiitp
