@@ -24,11 +24,7 @@ km("n", "<leader>hs", "<C-w>s", { desc = "Split window horizontally" }) -- split
 km("n", "<leader>se", "<C-w>=", { desc = "Make splits equal size" }) -- make split windows equal width & height
 km("n", "<leader>sx", "<cmd>close<CR>", { desc = "Close current split" }) -- close current split window
 
-km("n", "<leader>to", "<cmd>tabnew<CR>", { desc = "Open new tab" }) -- open new tab
-km("n", "<leader>tx", "<cmd>tabclose<CR>", { desc = "Close current tab" }) -- close current tab
-km("n", "<leader>tn", "<cmd>tabn<CR>", { desc = "Go to next tab" }) --  go to next tab
-km("n", "<leader>tp", "<cmd>tabp<CR>", { desc = "Go to previous tab" }) --  go to previous tab
-km("n", "<leader>tf", "<cmd>tabnew %<CR>", { desc = "Open current buffer in new tab" }) --  move current buffer to new tab
+-- km("n", "<leader>to", "<cmd>tabnew<CR>", { desc = "Open new tab" }) -- open new tab
 
 -------------------------------------------------
 -- BASIC KEYMAPS
@@ -36,14 +32,6 @@ km("n", "<leader>tf", "<cmd>tabnew %<CR>", { desc = "Open current buffer in new 
 km("n", "<leader>w", "<cmd>w<cr>", { desc = "Save" })
 km("n", "<leader>fs", "<cmd>w<cr>", { desc = "Save file" })
 km("n", "<leader>q", "<cmd>q<cr>", { desc = "Quit" })
-
-km("n", "te", "<cmd>tabedit<cr>")
-km("n", "<tab>", "<cmd>tabnext<cr>")
-km("n", "<s-tab>", "<cmd>tabprev<cr>")
-km("n", "tw", "<cmd>tabclose<cr>")
-
-km("n", "<leader>yy", "ggVGy")
-km("n", "<leader>ww", "<cmd>set wrap!<cr>")
 
 -------------------------------------------------
 -- BETTER MOVEMENT
@@ -55,27 +43,6 @@ km("n", "N", "Nzzzv")
 
 km("v", "J", ":m '>+1<CR>gv=gv")
 km("v", "K", ":m '<-2<CR>gv=gv")
-
--------------------------------------------------
--- WINDOW NAV
--------------------------------------------------
-km("n", "<C-h>", "<C-w>h")
-km("n", "<C-j>", "<C-w>j")
-km("n", "<C-k>", "<C-w>k")
-km("n", "<C-l>", "<C-w>l")
-
--------------------------------------------------
--- SPLITS
--------------------------------------------------
-km("n", "<leader>vs", "<cmd>vsplit<cr>")
-km("n", "<leader>hs", "<cmd>split<cr>")
-
--------------------------------------------------
--- DIAGNOSTIC
--------------------------------------------------
-
-km("n", "[e", vim.diagnostic.goto_next)
-km("n", "]e", vim.diagnostic.goto_next)
 
 -------------------------------------------------
 -- SYSTEM CLIPBOARD
@@ -97,4 +64,4 @@ function CompileAndRunCpp()
   vim.cmd("split | terminal " .. cmd)
 end
 
-km("n", "<leader>r", CompileAndRunCpp)
+km("n", "<leader>rc", CompileAndRunCpp, { desc = "Compile and run C++" })
