@@ -18,6 +18,77 @@ return {
     config = function()
       require("telescope").setup({
         defaults = {
+          file_ignore_patterns = {
+            -- Version control & OS
+            "%.git/",
+            "%.svn/",
+            "%.hg/",
+            "%.DS_Store$",
+            "Thumbs%.db$",
+            -- Dependencies
+            "node_modules/",
+            "venv/",
+            "%.venv/",
+            "^env/",
+            "/env/",
+            "__pycache__/",
+            "vendor/",
+            "%.cargo/",
+            "target/",
+            "%.gradle/",
+            "%.m2/",
+            -- Build outputs & caches
+            "dist/",
+            "build/",
+            "out/",
+            "%.next/",
+            "%.nuxt/",
+            "%.svelte%-kit/",
+            "%.astro/",
+            "coverage/",
+            "%.nyc_output/",
+            "%.cache/",
+            "%.tmp/",
+            "tmp/",
+            "%.pytest_cache/",
+            "%.mypy_cache/",
+            "%.ruff_cache/",
+            "%.terraform/",
+            -- Lockfiles, minified assets & binaries
+            "%.lock$",
+            "package%-lock%.json$",
+            "yarn%.lock$",
+            "pnpm%-lock%.yaml$",
+            "%.min%.js$",
+            "%.min%.css$",
+            "%.map$",
+            "%.pyc$",
+            "%.pyo$",
+            "%.exe$",
+            "%.dll$",
+            "%.so$",
+            "%.dylib$",
+            "%.o$",
+            "%.a$",
+            "%.bin$",
+            "%.wasm$",
+            -- Media & fonts
+            "%.png$",
+            "%.jpg$",
+            "%.jpeg$",
+            "%.gif$",
+            "%.webp$",
+            "%.ico$",
+            "%.mp4$",
+            "%.mp3$",
+            "%.woff$",
+            "%.woff2$",
+            "%.ttf$",
+            "%.eot$",
+            "%.zip$",
+            "%.tar%.gz$",
+            "%.pdf$",
+          },
           preview = {
             treesitter = false,
           },
@@ -49,8 +120,9 @@ return {
             find_command = {
               "rg",
               "--files",
+              "--hidden",
               "--glob",
-              "!{.git/*,.next/*,.svelte-kit/*,target/*,node_modules/*}",
+              "!{**/.git/**,**/.cache/**,**/.codex/**,**/.local/opt/antigravity/**,**/.tmux/**,**/github.com/**,**/node_modules/**,**/.next/**,**/.svelte-kit/**,**/target/**,**/dist/**,**/build/**}",
               "--path-separator",
               "/",
             },
@@ -63,6 +135,7 @@ return {
       -- telescope setup
       local builtin = require("telescope.builtin")
       vim.keymap.set("n", "<leader>ff", ":Telescope find_files<CR>", {})
+      vim.keymap.set("n", "<leader><space>", ":Telescope find_files<CR>", {})
       vim.keymap.set("n", "<leader>fb", ":Telescope file_browser<cr>", {})
       vim.keymap.set("n", "<leader>gg", builtin.live_grep, {})
       vim.keymap.set("n", "<leader>fd", builtin.diagnostics, {})
@@ -75,7 +148,7 @@ return {
       vim.keymap.set(
         "n",
         "<leader>jk",
-        "<cmd>lua require'telescope.builtin'.find_files({ find_command = {'rg', '--files', '--hidden', '-g', '!.git' }})<cr>",
+        ":Telescope find_files<CR>",
         {}
       )
     end,

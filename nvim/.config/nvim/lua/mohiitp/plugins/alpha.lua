@@ -6,13 +6,13 @@ return {
     local alpha = require("alpha")
     local dashboard = require("alpha.themes.dashboard")
 
-    -- Custom Linux ASCII Art
+    -- Custom Neovim ASCII Art
     dashboard.section.header.val = {
-      [[ __         __     __   __     __  __     __  __    ]],
-      [[/\ \       /\ \   /\ "-.\ \   /\ \/\ \   /\_\_\_\   ]],
-      [[\ \ \____  \ \ \  \ \ \-.  \  \ \ \_\ \  \/_/\_\/_  ]],
-      [[ \ \_____\  \ \_\  \ \_\\"\_\  \ \_____\   /\_\/\_\ ]],
-      [[  \/_____/   \/_/   \/_/ \/_/   \/_____/   \/_/\/_/ ]],
+      [[ __   __     ______     ______     __   __   __     __    __    ]],
+      [[/\ "-.\ \   /\  ___\   /\  __ \   /\ \ / /  /\ \   /\ "-./  \   ]],
+      [[\ \ \-.  \  \ \  __\   \ \ \/\ \  \ \ \'/   \ \ \  \ \ \-./\ \  ]],
+      [[ \ \_\\"\_\  \ \_____\  \ \_____\  \ \__|    \ \_\  \ \_\ \ \_\ ]],
+      [[  \/_/ \/_/   \/_____/   \/_____/   \/_/      \/_/   \/_/  \/_/ ]],
     }
 
     -- Existing ASCII Art (kept aside)
@@ -56,7 +56,7 @@ return {
       dashboard.button(
         "f",
         "  Find all files",
-        "<cmd>lua require('telescope.builtin').find_files({ find_command = { 'rg', '--files', '--hidden', '--no-ignore', '-g', '!.git' } })<CR>"
+        ":Telescope find_files<CR>"
       ),
       dashboard.button("r", "  Recent files", "<cmd>Telescope oldfiles<CR>"),
       dashboard.button("g", "  Grep text", "<cmd>Telescope live_grep<CR>"),
@@ -81,11 +81,12 @@ return {
     -- Styling (Gruvbox palette)
     local function set_dashboard_hl()
       -- Header letters (Gruvbox bright accents)
-      vim.api.nvim_set_hl(0, "AlphaHeaderL", { fg = "#fb4934", bold = true })
-      vim.api.nvim_set_hl(0, "AlphaHeaderI", { fg = "#fe8019", bold = true })
-      vim.api.nvim_set_hl(0, "AlphaHeaderN", { fg = "#fabd2f", bold = true })
-      vim.api.nvim_set_hl(0, "AlphaHeaderU", { fg = "#b8bb26", bold = true })
-      vim.api.nvim_set_hl(0, "AlphaHeaderX", { fg = "#83a598", bold = true })
+      vim.api.nvim_set_hl(0, "AlphaHeaderN", { fg = "#fb4934", bold = true })
+      vim.api.nvim_set_hl(0, "AlphaHeaderE", { fg = "#fe8019", bold = true })
+      vim.api.nvim_set_hl(0, "AlphaHeaderO", { fg = "#fabd2f", bold = true })
+      vim.api.nvim_set_hl(0, "AlphaHeaderV", { fg = "#b8bb26", bold = true })
+      vim.api.nvim_set_hl(0, "AlphaHeaderI", { fg = "#83a598", bold = true })
+      vim.api.nvim_set_hl(0, "AlphaHeaderM", { fg = "#d3869b", bold = true })
 
       -- Buttons, shortcuts, and footer (Gruvbox fg1 / orange / gray)
       vim.api.nvim_set_hl(0, "AlphaButtons", { fg = "#ebdbb2" })
@@ -100,11 +101,12 @@ return {
     })
 
     local letter_spans = {
-      { "AlphaHeaderL", 0, 10 },
-      { "AlphaHeaderI", 10, 17 },
-      { "AlphaHeaderN", 17, 29 },
-      { "AlphaHeaderU", 29, 41 },
-      { "AlphaHeaderX", 41, 52 },
+      { "AlphaHeaderN", 0, 13 },
+      { "AlphaHeaderE", 13, 24 },
+      { "AlphaHeaderO", 24, 35 },
+      { "AlphaHeaderV", 35, 45 },
+      { "AlphaHeaderI", 45, 52 },
+      { "AlphaHeaderM", 52, 65 },
     }
 
     local header_hl = {}

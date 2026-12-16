@@ -1,3 +1,8 @@
+# Auto-connect to tmux in interactive terminals
+if [[ -o interactive ]] && [[ -z "$TMUX" ]] && [[ "$TERM" != "dumb" ]] && command -v tmux >/dev/null 2>&1; then
+  exec tmux new-session -A -s default
+fi
+
 ### ─────────────────────────────────────────────
 ###  Oh-My-Zsh
 ### ─────────────────────────────────────────────
@@ -262,3 +267,12 @@ export PATH="/home/mohiitp/.local/bin:$PATH"
 
 # opencode
 export PATH=/home/mohiitp/.opencode/bin:$PATH
+
+# cht.sh helper with readable dark colorscheme (avoids gray comment blocks)
+cht() {
+  local style="${CHT_STYLE:-monokai}"
+  local topic="$1"
+  shift
+  local query="${*// /+}"
+  curl -s "cht.sh/${topic}${query:+/$query}?style=${style}" | less -RFX
+}
